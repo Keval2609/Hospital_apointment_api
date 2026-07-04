@@ -8,7 +8,8 @@ services, and role-based access checks.
 import uuid
 from typing import Annotated
 
-from fastapi import Depends, Header
+from fastapi import Depends
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.enums import UserRole
@@ -82,18 +83,17 @@ def get_patient_service(
 
 # ── Authentication ───────────────────────────────────────────
 
+security = HTTPBearer()
+
 async def get_current_user(
-    authorization: Annotated[str, Header()],
+    credentials: Annotated[HTTPAuthorizationCredentials, Depends(security)],
     user_repo: Annotated[UserRepository, Depends(get_user_repository)],
 ) -> User:
     """
     Extract and validate the Bearer token from the Authorization header,
     then load and return the corresponding ``User`` entity.
     """
-    if not authorization.startswith("Bearer "):
-        raise UnauthorizedException(detail="Invalid authorization header format.")
-
-    token = authorization.removeprefix("Bearer ").strip()
+    token = credentials.credentials
     try:
         payload = decode_token(token)
     except Exception:
@@ -124,13 +124,10 @@ CurrentUser = Annotated[User, Depends(get_current_user)]
 
 
 async def get_token_payload(
-    authorization: Annotated[str, Header()],
+    credentials: Annotated[HTTPAuthorizationCredentials, Depends(security)],
 ) -> dict:
     """Extract the full JWT payload (used for logout)."""
-    if not authorization.startswith("Bearer "):
-        raise UnauthorizedException(detail="Invalid authorization header format.")
-
-    token = authorization.removeprefix("Bearer ").strip()
+    token = credentials.credentials
     try:
         return decode_token(token)
     except Exception:
