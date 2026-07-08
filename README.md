@@ -32,15 +32,16 @@ A production-ready REST API for managing hospital appointments, built with **Fas
 
 | Technology        | Version  | Purpose                    |
 |-------------------|----------|----------------------------|
-| Python            | 3.12+    | Runtime                    |
-| FastAPI           | 0.115+   | Web framework              |
+| Python            | 3.11+    | Runtime                    |
+| FastAPI           | 0.115.12 | Web framework              |
 | PostgreSQL        | 16+      | Database                   |
-| SQLAlchemy        | 2.0+     | ORM (async)                |
-| Alembic           | 1.15+    | Database migrations        |
-| Pydantic          | 2.11+    | Validation & schemas       |
-| python-jose       | 3.4+     | JWT tokens                 |
-| passlib + bcrypt  | 1.7+     | Password hashing           |
-| pytest            | 8.3+     | Testing                    |
+| SQLAlchemy        | 2.0.41   | ORM (async)                |
+| Asyncpg           | 0.30.0   | PostgreSQL async driver    |
+| Alembic           | 1.15.2   | Database migrations        |
+| Pydantic          | 2.11.3   | Validation & schemas       |
+| python-jose       | 3.4.0    | JWT tokens                 |
+| passlib + bcrypt  | 1.7.4+   | Password hashing           |
+| pytest            | 8.3.5    | Testing                    |
 
 ## Features
 
@@ -58,7 +59,7 @@ A production-ready REST API for managing hospital appointments, built with **Fas
 ## Project Structure
 
 ```
-Hospital_appointment_api/
+Hospital-appointment-api/
 ├── alembic/                # Database migrations
 ├── app/
 │   ├── api/v1/             # Route handlers
@@ -71,7 +72,8 @@ Hospital_appointment_api/
 │   ├── database.py         # DB engine & session
 │   ├── dependencies.py     # DI wiring
 │   ├── exceptions.py       # Custom exceptions
-│   ├── exception_handlers.py
+│   ├── exception_handlers.py # Global error handlers
+│   ├── logging_config.py   # Structured logging config
 │   ├── middleware.py        # Logging, CORS, correlation ID
 │   └── main.py             # App factory
 └── tests/                  # Test suite
@@ -89,7 +91,7 @@ Hospital_appointment_api/
 
 ```bash
 git clone <repository-url>
-cd Hospital_appointment_api
+cd Hospital-appointment-api
 
 # Create virtual environment
 python -m venv .venv
